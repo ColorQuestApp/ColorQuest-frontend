@@ -1,7 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Fredoka", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", system-ui, sans-serif;
   --color-navy: #1f3a5f;
   --color-cream: #fbf7ea;
   --color-sun: #ffd23f;
