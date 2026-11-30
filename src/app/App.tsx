@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
-import { HomePage } from '../pages/HomePage'
-import { LevelCompletePage } from '../pages/Bravo'
+import { HomePage } from '@/pages/HomePage'
+import { LevelCompletePage } from '@/pages/Bravo'
 
 export function App() {
   return (
