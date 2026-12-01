@@ -1,4 +1,4 @@
-export const TOTAL_LEVELS = 10
+export const TOTAL_LEVELS = 8
 export const MIN_COLORS = 2
 export const MAX_COLORS = 5
 
