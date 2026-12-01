@@ -1,1 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Fredoka", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --color-navy: #1f3a5f;
+  --color-cream: #fbf7ea;
+  --color-sun: #ffd23f;
+  --color-lavender: #d9cce6;
+
+  --animate-jump: jump 1.4s ease-in-out infinite;
+
+  @keyframes jump {
+    0%,
+    100% {
+      transform: translateY(0) scale(1.04, 0.96);
+    }
+    15% {
+      transform: translateY(0) scale(1, 1);
+    }
+    50% {
+      transform: translateY(-46px) scale(0.98, 1.03);
+    }
+    85% {
+      transform: translateY(0) scale(1, 1);
+    }
+  }
+}
