@@ -1,4 +1,6 @@
 import { useNavigate, useParams } from 'react-router'
+import { SoundButton } from '@/components/SoundButton'
+import { Stage } from '@/components/Stage'
 import { TOTAL_LEVELS } from '@/constants/levels'
 import { DEMO_STORY_ID, STORIES } from '@/constants/stories'
 import { LevelNode } from '@/features/levelMap/components/LevelNode'
@@ -33,43 +35,45 @@ export function LevelMapPage() {
   const totalStars = starsByLevel.reduce((sum, stars) => sum + stars, 0)
   const firstUnfinishedIndex = starsByLevel.findIndex((stars) => stars === 0)
   const currentLevel =
-    firstUnfinishedIndex === -1 ? TOTAL_LEVELS : LEVEL_NODES[firstUnfinishedIndex].level
-  const allCompleted = completedCount === TOTAL_LEVELS
+    firstUnfinishedIndex === -1 ? Math.max(1, TOTAL_LEVELS) : LEVEL_NODES[firstUnfinishedIndex].level
+  const allCompleted = TOTAL_LEVELS > 0 && completedCount === TOTAL_LEVELS
 
   function handleSelectLevel(level: number) {
     navigate(`/play/${activeStoryId}/${level}`)
   }
 
   return (
-    <main className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#BFD9BA] p-3 sm:p-5">
-      {/* Top HUD Bar */}
-      <header className="z-20 mb-2 flex w-full max-w-6xl items-center justify-between gap-3">
-        <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={() => navigate('/')}
-            className="cursor-pointer rounded-xl border-2 border-[#2D3154] bg-white/90 px-3 py-1.5 text-sm font-bold text-[#1F244B] shadow-sm transition hover:bg-white"
-          >
-            ← Acasă
-          </button>
-          <h1 className="rounded-xl border-2 border-[#2D3154] bg-white/85 px-3.5 py-1.5 text-sm sm:text-base font-extrabold text-[#1F244B] shadow-sm">
-            {storyTitle}
-          </h1>
-        </div>
-
-        <div className="flex items-center gap-1.5 rounded-xl border-2 border-[#2D3154] bg-white/90 px-3 py-1.5 text-sm font-extrabold text-[#1F244B] shadow-sm">
-          <StarIcon filled className="h-4 w-4 sm:h-5 sm:w-5" />
-          <span>
-            {totalStars} / {TOTAL_LEVELS * 3}
-          </span>
-        </div>
-      </header>
-
-      {/* Responsive 1200x720 Map Stage */}
-      <section
+    <Stage backgroundClassName="bg-[#BFD9BA]">
+      <main
         aria-label={`Harta nivelelor pentru ${storyTitle}`}
-        className="relative w-full max-w-6xl aspect-[5/3] select-none"
+        className="relative h-full w-full select-none font-display"
       >
+        {/* Top HUD Bar */}
+        <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between px-[32px] pt-[24px]">
+          <div className="pointer-events-auto flex items-center gap-[14px]">
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="flex h-[56px] cursor-pointer items-center rounded-2xl border-[4px] border-navy bg-white px-[20px] text-[22px] font-bold text-navy shadow-sm transition hover:bg-cream active:scale-95"
+            >
+              ← Acasă
+            </button>
+            <h1 className="flex h-[56px] items-center rounded-2xl border-[4px] border-navy bg-sun px-[24px] text-[24px] font-bold text-navy shadow-sm">
+              {storyTitle}
+            </h1>
+          </div>
+
+          <div className="pointer-events-auto flex items-center gap-[16px]">
+            <div className="flex h-[56px] items-center gap-[8px] rounded-2xl border-[4px] border-navy bg-white px-[20px] text-[24px] font-bold text-navy shadow-sm">
+              <StarIcon filled className="h-[26px] w-[26px]" />
+              <span>
+                {totalStars} / {TOTAL_LEVELS * 3}
+              </span>
+            </div>
+            <SoundButton size="md" />
+          </div>
+        </header>
+
         {/* Winding Road SVG */}
         <svg
           viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
@@ -80,7 +84,7 @@ export function LevelMapPage() {
             d={ROAD_PATH}
             fill="none"
             stroke="#D6AE66"
-            strokeWidth="66"
+            strokeWidth="74"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -88,7 +92,7 @@ export function LevelMapPage() {
             d={ROAD_PATH}
             fill="none"
             stroke="#F3D699"
-            strokeWidth="56"
+            strokeWidth="62"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -97,47 +101,48 @@ export function LevelMapPage() {
             fill="none"
             stroke="#FFFDF7"
             strokeWidth="4"
-            strokeDasharray="14 14"
+            strokeDasharray="16 16"
             strokeLinecap="round"
           />
         </svg>
 
-        {/* Decorative Meadow Elements */}
-        <div className="pointer-events-none absolute left-[42%] top-[16%] -translate-x-1/2 -translate-y-1/2">
-          <BearIllustration className="h-20 w-20 sm:h-28 sm:w-28 md:h-36 md:w-36 drop-shadow-sm" />
+        {/* Figma Characters & Meadow Decorations */}
+        <div className="pointer-events-none absolute left-[450px] top-[110px]">
+          <BearIllustration className="h-[175px] w-auto drop-shadow-sm" />
         </div>
 
-        <div className="pointer-events-none absolute left-[46%] top-[53%] -translate-x-1/2 -translate-y-1/2">
-          <MashaIllustration className="h-20 w-16 sm:h-28 sm:w-24 md:h-36 md:w-28 drop-shadow-sm" />
+        <div className="pointer-events-none absolute left-[475px] top-[340px]">
+          <MashaIllustration className="h-[195px] w-auto drop-shadow-sm" />
         </div>
 
-        <div className="pointer-events-none absolute left-[90%] top-[18%] -translate-x-1/2 -translate-y-1/2">
-          <TreeIllustration className="h-20 w-20 sm:h-28 sm:w-28 md:h-36 md:w-36" />
+        <div className="pointer-events-none absolute left-[1135px] top-[150px]">
+          <TreeIllustration className="h-[135px] w-[120px]" />
         </div>
 
-        <div className="pointer-events-none absolute left-[8%] top-[84%] -translate-x-1/2 -translate-y-1/2">
-          <TreeIllustration className="h-14 w-14 sm:h-20 sm:w-20 md:h-24 md:w-24" />
+        <div className="pointer-events-none absolute left-[28px] top-[630px]">
+          <TreeIllustration className="h-[125px] w-[110px]" />
         </div>
 
-        <div className="pointer-events-none absolute left-[10%] top-[53%] -translate-x-1/2 -translate-y-1/2">
-          <MeadowSparkle className="h-6 w-6 sm:h-8 sm:w-8" />
+        <div className="pointer-events-none absolute left-[76px] top-[410px]">
+          <MeadowSparkle className="h-[34px] w-[34px]" />
         </div>
 
-        <div className="pointer-events-none absolute left-[92%] top-[62%] -translate-x-1/2 -translate-y-1/2">
-          <MeadowFlower className="h-6 w-6 sm:h-9 sm:w-9" />
+        <div className="pointer-events-none absolute left-[1165px] top-[565px]">
+          <MeadowFlower className="h-[40px] w-[40px]" />
         </div>
 
-        <div className="pointer-events-none absolute left-[86%] top-[82%] -translate-x-1/2 -translate-y-1/2">
-          <MeadowSparkle className="h-5 w-5 sm:h-7 sm:w-7" />
+        <div className="pointer-events-none absolute left-[345px] top-[440px]">
+          <MeadowFlower className="h-[34px] w-[34px]" />
+        </div>
+
+        <div className="pointer-events-none absolute left-[840px] top-[425px]">
+          <MeadowSparkle className="h-[32px] w-[32px]" />
         </div>
 
         {/* Final Honey Jar Goal */}
         <div
-          className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
-          style={{
-            left: `${(REWARD_POSITION.x / VIEWBOX_WIDTH) * 100}%`,
-            top: `${(REWARD_POSITION.y / VIEWBOX_HEIGHT) * 100}%`,
-          }}
+          className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+          style={{ left: REWARD_POSITION.x, top: REWARD_POSITION.y }}
         >
           <HoneyJarReward
             unlocked={allCompleted}
@@ -146,7 +151,7 @@ export function LevelMapPage() {
           />
         </div>
 
-        {/* 10 Level Nodes */}
+        {/* Dynamic Level Nodes (driven by TOTAL_LEVELS) */}
         {LEVEL_NODES.map((node, index) => {
           const stars = starsByLevel[index]
           const isUnlocked = index === 0 || starsByLevel[index - 1] > 0
@@ -168,12 +173,12 @@ export function LevelMapPage() {
         <button
           type="button"
           onClick={() => handleSelectLevel(currentLevel)}
-          className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 z-20 flex cursor-pointer items-center gap-2 rounded-xl border-[2.5px] border-[#2D3154] bg-[#CFC5EA] px-4 py-2 sm:px-6 sm:py-2.5 text-sm sm:text-base font-extrabold text-[#1F244B] shadow-md transition hover:scale-105 hover:bg-[#C2B6E4] active:scale-95"
+          className="absolute bottom-[24px] right-[32px] z-20 flex h-[64px] cursor-pointer items-center gap-[10px] rounded-2xl border-[4px] border-navy bg-lavender px-[28px] text-[24px] font-bold text-navy shadow-md transition hover:scale-105 active:scale-95"
         >
           <span>{allCompleted ? 'Joacă din nou' : 'Continuă'}</span>
           <span aria-hidden="true">→</span>
         </button>
-      </section>
-    </main>
+      </main>
+    </Stage>
   )
 }

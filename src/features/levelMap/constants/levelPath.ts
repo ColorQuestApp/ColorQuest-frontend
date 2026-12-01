@@ -1,4 +1,5 @@
 import { TOTAL_LEVELS } from '@/constants/levels'
+import { STAGE_HEIGHT, STAGE_WIDTH } from '@/constants/stage'
 
 export interface PathPoint {
   x: number
@@ -12,8 +13,19 @@ export interface LevelNodeConfig extends PathPoint {
   borderColor: string
 }
 
-export const VIEWBOX_WIDTH = 1200
-export const VIEWBOX_HEIGHT = 720
+interface CubicSegment {
+  p0: PathPoint
+  cp1: PathPoint
+  cp2: PathPoint
+  p1: PathPoint
+}
+
+interface SamplePoint extends PathPoint {
+  distance: number
+}
+
+export const VIEWBOX_WIDTH = STAGE_WIDTH
+export const VIEWBOX_HEIGHT = STAGE_HEIGHT
 
 const NODE_PALETTES = [
   { gradientFrom: '#FFD1DC', gradientTo: '#FF9EBB', borderColor: '#F48FB1' },
@@ -28,41 +40,28 @@ const NODE_PALETTES = [
   { gradientFrom: '#CCF5EE', gradientTo: '#8BE0D2', borderColor: '#26A69A' },
 ] as const
 
-const LEVEL_POSITIONS: readonly PathPoint[] = [
-  { x: 145, y: 175 },
-  { x: 325, y: 155 },
-  { x: 225, y: 340 },
-  { x: 195, y: 530 },
-  { x: 380, y: 585 },
-  { x: 565, y: 565 },
-  { x: 755, y: 555 },
-  { x: 945, y: 475 },
-  { x: 970, y: 295 },
-  { x: 840, y: 190 },
+export const REWARD_POSITION: PathPoint = { x: 770, y: 225 }
+
+const ROAD_CONTROL_POINTS: readonly PathPoint[] = [
+  { x: 140, y: 205 },
+  { x: 245, y: 295 },
+  { x: 165, y: 445 },
+  { x: 225, y: 595 },
+  { x: 430, y: 645 },
+  { x: 675, y: 640 },
+  { x: 920, y: 615 },
+  { x: 1090, y: 495 },
+  { x: 1085, y: 310 },
+  { x: 935, y: 215 },
+  REWARD_POSITION,
 ]
 
-export const REWARD_POSITION: PathPoint = { x: 685, y: 210 }
+const REWARD_CLEARANCE_PX = 170
+const SAMPLES_PER_SEGMENT = 50
 
-export const LEVEL_NODES: readonly LevelNodeConfig[] = Array.from(
-  { length: TOTAL_LEVELS },
-  (_, index) => {
-    const point = LEVEL_POSITIONS[index] ?? LEVEL_POSITIONS[LEVEL_POSITIONS.length - 1]
-    const palette = NODE_PALETTES[index % NODE_PALETTES.length]
-    return {
-      level: index + 1,
-      x: point.x,
-      y: point.y,
-      ...palette,
-    }
-  },
-)
-
-function buildSmoothPath(points: readonly PathPoint[]): string {
-  if (points.length === 0) return ''
-  if (points.length === 1) return `M ${points[0].x} ${points[0].y}`
-
-  const segments: string[] = [`M ${points[0].x} ${points[0].y}`]
+function buildCubicSegments(points: readonly PathPoint[]): CubicSegment[] {
   const tension = 0.22
+  const segments: CubicSegment[] = []
 
   for (let index = 0; index < points.length - 1; index += 1) {
     const p0 = points[Math.max(0, index - 1)]
@@ -70,17 +69,115 @@ function buildSmoothPath(points: readonly PathPoint[]): string {
     const p2 = points[index + 1]
     const p3 = points[Math.min(points.length - 1, index + 2)]
 
-    const cp1x = p1.x + (p2.x - p0.x) * tension
-    const cp1y = p1.y + (p2.y - p0.y) * tension
-    const cp2x = p2.x - (p3.x - p1.x) * tension
-    const cp2y = p2.y - (p3.y - p1.y) * tension
+    segments.push({
+      p0: p1,
+      cp1: {
+        x: p1.x + (p2.x - p0.x) * tension,
+        y: p1.y + (p2.y - p0.y) * tension,
+      },
+      cp2: {
+        x: p2.x - (p3.x - p1.x) * tension,
+        y: p2.y - (p3.y - p1.y) * tension,
+      },
+      p1: p2,
+    })
+  }
 
-    segments.push(
-      `C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x} ${p2.y}`,
+  return segments
+}
+
+function formatSvgPath(points: readonly PathPoint[], segments: readonly CubicSegment[]): string {
+  if (points.length === 0) return ''
+  const parts = [`M ${points[0].x} ${points[0].y}`]
+
+  for (const seg of segments) {
+    parts.push(
+      `C ${seg.cp1.x.toFixed(1)} ${seg.cp1.y.toFixed(1)}, ${seg.cp2.x.toFixed(1)} ${seg.cp2.y.toFixed(1)}, ${seg.p1.x} ${seg.p1.y}`,
     )
   }
 
-  return segments.join(' ')
+  return parts.join(' ')
 }
 
-export const ROAD_PATH = buildSmoothPath([...LEVEL_POSITIONS, REWARD_POSITION])
+function evaluateCubic(segment: CubicSegment, t: number): PathPoint {
+  const u = 1 - t
+  const uu = u * u
+  const tt = t * t
+
+  return {
+    x:
+      uu * u * segment.p0.x +
+      3 * uu * t * segment.cp1.x +
+      3 * u * tt * segment.cp2.x +
+      tt * t * segment.p1.x,
+    y:
+      uu * u * segment.p0.y +
+      3 * uu * t * segment.cp1.y +
+      3 * u * tt * segment.cp2.y +
+      tt * t * segment.p1.y,
+  }
+}
+
+function buildArcSamples(start: PathPoint, segments: readonly CubicSegment[]): SamplePoint[] {
+  const samples: SamplePoint[] = [{ ...start, distance: 0 }]
+  let totalDistance = 0
+  let previous: PathPoint = start
+
+  for (const segment of segments) {
+    for (let step = 1; step <= SAMPLES_PER_SEGMENT; step += 1) {
+      const point = evaluateCubic(segment, step / SAMPLES_PER_SEGMENT)
+      totalDistance += Math.hypot(point.x - previous.x, point.y - previous.y)
+      samples.push({ ...point, distance: totalDistance })
+      previous = point
+    }
+  }
+
+  return samples
+}
+
+function pointAtDistance(samples: readonly SamplePoint[], targetDistance: number): PathPoint {
+  for (let index = 1; index < samples.length; index += 1) {
+    if (samples[index].distance >= targetDistance) {
+      const prev = samples[index - 1]
+      const curr = samples[index]
+      const span = curr.distance - prev.distance || 1
+      const ratio = (targetDistance - prev.distance) / span
+
+      return {
+        x: Math.round(prev.x + (curr.x - prev.x) * ratio),
+        y: Math.round(prev.y + (curr.y - prev.y) * ratio),
+      }
+    }
+  }
+
+  const last = samples[samples.length - 1]
+  return { x: Math.round(last.x), y: Math.round(last.y) }
+}
+
+const ROAD_SEGMENTS = buildCubicSegments(ROAD_CONTROL_POINTS)
+const ROAD_SAMPLES = buildArcSamples(ROAD_CONTROL_POINTS[0], ROAD_SEGMENTS)
+const TOTAL_ROAD_LENGTH = ROAD_SAMPLES[ROAD_SAMPLES.length - 1]?.distance ?? 0
+
+export const ROAD_PATH = formatSvgPath(ROAD_CONTROL_POINTS, ROAD_SEGMENTS)
+
+export function buildLevelNodes(totalLevels: number): readonly LevelNodeConfig[] {
+  const count = Math.max(0, Math.trunc(totalLevels))
+  if (count === 0) return []
+
+  const usableLength = Math.max(0, TOTAL_ROAD_LENGTH - REWARD_CLEARANCE_PX)
+
+  return Array.from({ length: count }, (_, index) => {
+    const distance = count === 1 ? 0 : (index / (count - 1)) * usableLength
+    const point = pointAtDistance(ROAD_SAMPLES, distance)
+    const palette = NODE_PALETTES[index % NODE_PALETTES.length]
+
+    return {
+      level: index + 1,
+      x: point.x,
+      y: point.y,
+      ...palette,
+    }
+  })
+}
+
+export const LEVEL_NODES: readonly LevelNodeConfig[] = buildLevelNodes(TOTAL_LEVELS)
