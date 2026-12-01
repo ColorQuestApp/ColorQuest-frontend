@@ -1,23 +1,15 @@
 import { useNavigate, useParams } from 'react-router'
+import { JarShelf } from '@/components/JarShelf'
+import { TOTAL_LEVELS } from '@/constants/levels'
 import { Confetti } from '@/features/level-complete/components/Confetti'
 import { SunburstBackground } from '@/features/level-complete/components/SunburstBackground'
-
-// pe ce locuri stau borcanele
-const TOP_ROW_SLOTS: Record<number, boolean[]> = {
-  1: [false, true, false],
-  2: [true, false, true],
-  3: [true, true, true],
-}
-
-function getJarRows(count: number): boolean[][] {
-  if (count <= 3) return [Array.from({ length: count }, () => true)]
-  return [[true, true, true], TOP_ROW_SLOTS[count - 3]]
-}
 
 export function LevelCompletePage() {
   const navigate = useNavigate()
   const params = useParams()
   const jarCount = Math.min(Math.max(Number(params.jarCount) || 1, 1), 6)
+  const level = Math.min(Math.max(Math.trunc(Number(params.level)) || 1, 1), TOTAL_LEVELS)
+  const nextPath = level >= TOTAL_LEVELS ? '/gata-masha' : `/play/${params.storyName}/${level + 1}`
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#F5F5F5] font-display">
@@ -33,21 +25,7 @@ export function LevelCompletePage() {
           <img src="/masha1.png" alt="" className="absolute bottom-[80%] left-[2%] w-[19%]" />
           <img src="/bear1.png" alt="" className="absolute bottom-[80%] right-[2%] w-[21%]" />
 
-          <div className="absolute bottom-full left-1/2 flex -translate-x-1/2 flex-col-reverse items-center">
-            {getJarRows(jarCount).map((slots, rowIndex) => (
-              <div key={rowIndex} className="flex gap-[7cqw]">
-                {slots.map((hasJar, index) => (
-                  <div key={index} className="w-[7cqw]">
-                    {hasJar && <img src="/honey.png" alt="" className="block w-full" />}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-
-          <div className="h-[2.6cqw] rounded-[0.8cqw] border-[0.3cqw] border-[#1F3A5F] bg-gradient-to-b from-[#D9A06A] to-[#B9824F]" />
-          <div className="absolute left-[5%] top-full h-[4cqw] w-[2.6cqw] rounded-b-[0.7cqw] border-[0.3cqw] border-t-0 border-[#1F3A5F] bg-[#C68A55]" />
-          <div className="absolute right-[5%] top-full h-[4cqw] w-[2.6cqw] rounded-b-[0.7cqw] border-[0.3cqw] border-t-0 border-[#1F3A5F] bg-[#C68A55]" />
+          <JarShelf jarCount={jarCount} className="text-[1cqw]" />
         </div>
 
         <p className="absolute bottom-[14%] left-1/2 -translate-x-1/2 whitespace-nowrap text-[3.6cqw] font-bold text-[#1F3A5F]">
@@ -56,7 +34,7 @@ export function LevelCompletePage() {
 
         <button
           type="button"
-          onClick={() => navigate('/')}
+          onClick={() => navigate(nextPath)}
           className="absolute bottom-[4%] right-[6%] flex items-center gap-[1cqw] rounded-[1.6cqw] border-[0.3cqw] border-[#1F3A5F] bg-[#DCD3EC] px-[2.2cqw] py-[1.1cqw] text-[2.4cqw] font-bold text-[#1F3A5F] shadow-[0_0.4cqw_0_#1F3A5F] transition active:translate-y-[0.3cqw] active:shadow-none"
         >
           Nivelul următor
