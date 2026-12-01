@@ -17,7 +17,7 @@ export function useLevelStars() {
   }
 
   function completeLevel({ storyName, level, correctAnswers, totalAnswers }: LevelResult): number {
-    const stars = calculateStars(correctAnswers, totalAnswers)
+    const stars = Math.max(1, calculateStars(correctAnswers, totalAnswers))
     const saved = readProgress()
     const best = Math.max(stars, saved[storyName]?.[level] ?? 0)
     const updated = { ...saved, [storyName]: { ...saved[storyName], [level]: best } }
