@@ -46,8 +46,8 @@ export function LevelMapPage() {
       >
         <button
           type="button"
-          onClick={() => navigate('/')}
-          aria-label="Înapoi acasă"
+          onClick={() => navigate('/alege-povestea')}
+          aria-label="Înapoi la alegerea poveștii"
           className="absolute left-[32px] top-[28px] z-20 flex h-[72px] w-[82px] cursor-pointer items-center justify-center rounded-[22px] border-[4px] border-navy bg-[#DCD3EC] text-navy shadow-[0_6px_0_#1F3A5F] transition hover:brightness-[0.98] active:translate-y-[4px] active:shadow-[0_2px_0_#1F3A5F]"
         >
           <svg
