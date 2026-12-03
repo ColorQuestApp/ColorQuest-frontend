@@ -2,8 +2,8 @@
 import mashaImage from '@/assets/images/masha.png'
 import bearImage from '@/assets/images/bear.png'
 import honeyJarImage from '@/assets/images/honey-jar.png'
-import grassBack from '@/assets/images/grass-back.png'
-import grassFront from '@/assets/images/grass-front.png'
+import hillsBack from '@/assets/images/hills-back.png'
+import hillsFront from '@/assets/images/hills-front.png'
 
 interface StoryCardProps {
   onPlay: () => void
@@ -12,10 +12,8 @@ interface StoryCardProps {
 export function StoryCard({ onPlay }: StoryCardProps) {
   return (
     <section className="relative flex h-[537px] w-[322px] shrink-0 flex-col items-center overflow-hidden rounded-[24px] border-[5px] border-navy bg-white">
-
       {/* Preview-ul povestii */}
       <div className="relative mt-[6px] flex h-[320px] w-[292px] shrink-0 items-end justify-center overflow-hidden rounded-[20px] border-[4px] border-navy bg-gradient-to-b from-[#B8E1FA] to-[#D9F0FF]">
-
         {/* Soarele */}
         <div className="absolute right-[35px] top-[35px] z-0 h-[52px] w-[52px] rounded-full bg-[#FFE36A]" />
 
@@ -38,23 +36,25 @@ export function StoryCard({ onPlay }: StoryCardProps) {
           className="absolute right-[12px] top-[75px] z-[4] h-[40px] w-auto object-contain"
         />
 
-        {/* Iarba din spate */}
+        {/* Dealurile din spate */}
         <img
-          src={grassBack}
+          src={hillsBack}
           alt=""
+          aria-hidden="true"
           className="absolute bottom-0 left-0 z-[1] h-auto w-full"
         />
 
-        {/* Iarba din fata */}
+        {/* Dealurile din fata */}
         <img
-          src={grassFront}
+          src={hillsFront}
           alt=""
+          aria-hidden="true"
           className="absolute bottom-0 left-0 z-[2] h-auto w-full"
         />
 
         {/* Personajele */}
-        <div className="relative z-10 flex h-full w-full items-end justify-center pb-0 translate-y-[12px]">
-            <img
+        <div className="relative z-10 flex h-full w-full translate-y-[12px] items-end justify-center pb-0">
+          <img
             src={mashaImage}
             alt="Masha"
             className="-mr-[12px] h-[245px] w-auto max-w-[48%] object-contain"
@@ -90,7 +90,7 @@ export function StoryCard({ onPlay }: StoryCardProps) {
         type="button"
         onClick={onPlay}
         aria-label="Joaca povestea Masha si ursul"
-        className="mb-[8px] mt-auto flex h-[60px] w-[120px] items-center justify-center rounded-full border-[4px] border-navy bg-[#F5A5CE] text-[25px] text-navy"
+        className="mb-[8px] mt-auto flex h-[60px] w-[120px] items-center justify-center rounded-full border-[4px] border-navy bg-[#F5A5CE] text-[25px] text-navy cursor-pointer transition-all duration-200 hover:bg-[#F08DBD] hover:text-white hover:scale-105"
       >
         ▶
       </button>

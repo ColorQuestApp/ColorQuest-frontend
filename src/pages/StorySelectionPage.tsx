@@ -1,18 +1,20 @@
 
+import { useNavigate } from 'react-router'
 import { StoryCard } from '@/features/story-selection/components/StoryCard'
 import { SoundButton } from '@/components/SoundButton'
 import cloudImage from '@/assets/images/cloud.png'
 
 export function StorySelectionPage() {
+  const navigate = useNavigate()
+
   const handlePlay = () => {
-    console.log('Masha și ursul selectată')
+    navigate('/play/masha/1')
   }
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#F2EFDF]">
       <div className="relative mx-auto flex min-h-screen max-w-[1440px] flex-col items-center px-6 py-10">
-
-        {/* Norul din stânga */}
+        {/* Norul din stanga */}
         <img
           src={cloudImage}
           alt=""
@@ -38,11 +40,10 @@ export function StorySelectionPage() {
           Alege povestea
         </h1>
 
-        {/* Cardul poveștii */}
+        {/* Cardul povestii */}
         <div className="relative z-10 mt-12 flex justify-center">
           <StoryCard onPlay={handlePlay} />
         </div>
-
       </div>
     </main>
   )
