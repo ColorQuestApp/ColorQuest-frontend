@@ -8,7 +8,7 @@ export function StorySelectionPage() {
   const navigate = useNavigate()
 
   const handlePlay = () => {
-    navigate('/play/masha/1')
+    navigate('/levels/masha-and-the-bear')
   }
 
   return (
