@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from 'react-router'
+import { BackButton } from '@/components/BackButton'
 import { Stage } from '@/components/Stage'
 import { TOTAL_LEVELS } from '@/constants/levels'
 import { DEMO_STORY_ID, STORIES } from '@/constants/stories'
@@ -44,29 +45,11 @@ export function LevelMapPage() {
         aria-label={`Harta nivelelor pentru ${storyTitle}`}
         className="relative h-full w-full select-none font-display"
       >
-        <button
-          type="button"
+        <BackButton
           onClick={() => navigate('/alege-povestea')}
-          aria-label="Înapoi la alegerea poveștii"
-          className="absolute left-[32px] top-[28px] z-20 flex h-[72px] w-[82px] cursor-pointer items-center justify-center rounded-[22px] border-[4px] border-navy bg-[#DCD3EC] text-navy shadow-[0_6px_0_#1F3A5F] transition hover:brightness-[0.98] active:translate-y-[4px] active:shadow-[0_2px_0_#1F3A5F]"
-        >
-          <svg
-            viewBox="0 0 32 32"
-            width={32}
-            height={32}
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <path
-              d="M27 16H6M6 16L15 7M6 16L15 25"
-              stroke="#1F3A5F"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
+          label="Înapoi la alegerea poveștii"
+          className="absolute left-[32px] top-[28px]"
+        />
 
         <LevelMapBackdrop />
         <LevelMapRoad />
@@ -100,7 +83,7 @@ export function LevelMapPage() {
         <button
           type="button"
           onClick={() => handleSelectLevel(currentLevel)}
-          className="absolute left-[969px] top-[716px] z-20 flex h-[76px] w-[274px] cursor-pointer items-center justify-center gap-[16px] rounded-[22px] border-[4px] border-navy bg-[#DCD3EC] text-[36px] leading-none font-bold text-navy shadow-[0_6px_0_#1F3A5F] transition hover:brightness-[0.98] active:translate-y-[4px] active:shadow-[0_2px_0_#1F3A5F]"
+          className="absolute left-[1008px] top-[696px] z-20 flex h-[76px] w-[240px] cursor-pointer items-center justify-center gap-[16px] rounded-[22px] border-[4px] border-navy bg-[#DCD3EC] text-[36px] leading-none font-bold text-navy shadow-[0_6px_0_#1F3A5F] transition hover:brightness-[0.98] active:translate-y-[4px] active:shadow-[0_2px_0_#1F3A5F]"
         >
           <span>Continuă</span>
           <svg

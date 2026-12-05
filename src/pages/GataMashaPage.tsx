@@ -11,8 +11,7 @@ const PYRAMID_ROWS = [1, 2, 3]
 
 export function GataMashaPage() {
     return (
-    <Stage>
-      <SunBurst />
+    <Stage backdrop={<SunBurst />}>
       <Confetti />
 
       <h1 className="absolute top-[14px] left-[338px] flex h-[174px] w-[600px] items-center justify-center rounded-[28px] border-[14px] border-navy bg-sun text-[110px] font-bold text-navy">

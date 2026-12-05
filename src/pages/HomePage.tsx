@@ -20,8 +20,6 @@ const STORY_SELECT_ROUTE = '/alege-povestea'
 const DECORATIONS = [
     { src: sunImage, className: 'left-[20px] top-[37px] w-[230px]' },
     { src: cloudImage, className: 'left-[932px] top-[72px] w-[244px]' },
-    { src: hillsBackImage, className: 'bottom-0 left-0 w-full' },
-    { src: hillsFrontImage, className: 'bottom-0 left-0 w-full' },
     { src: lemmingBlueImage, className: 'left-[454px] top-[458px] w-[129px]' },
     { src: lemmingPurpleImage, className: 'left-[588px] top-[532px] w-[103px]' },
     { src: lemmingGreenImage, className: 'left-[700px] top-[501px] w-[87px]' },
@@ -35,8 +33,17 @@ export function HomePage() {
     const navigate = useNavigate()
 
     return (
-        <Stage>
-            <div className="absolute inset-0 overflow-hidden bg-[#F2EFE2] font-display select-none">
+        <Stage
+            backgroundClassName="bg-[#F2EFE2]"
+            align="bottom"
+            backdrop={
+                <div className="pointer-events-none absolute inset-0 select-none">
+                    <img src={hillsBackImage} alt="" draggable={false} className="absolute bottom-0 left-0 h-[294px] w-full" />
+                    <img src={hillsFrontImage} alt="" draggable={false} className="absolute bottom-0 left-0 h-[175px] w-full" />
+                </div>
+            }
+        >
+            <div className="absolute inset-0 font-display select-none">
                 {DECORATIONS.map((item) => (
                     <img
                         key={item.src}
