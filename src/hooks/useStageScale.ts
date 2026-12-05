@@ -1,18 +1,31 @@
 import { useEffect, useState } from 'react'
 import { STAGE_HEIGHT, STAGE_WIDTH } from '@/constants/stage'
 
-function computeScale() {
-  return Math.min(window.innerWidth / STAGE_WIDTH, window.innerHeight / STAGE_HEIGHT)
+export interface StageSize {
+  scale: number
+  width: number
+  height: number
+}
+
+function computeStageSize(): StageSize {
+  const viewportWidth = window.innerWidth
+  const viewportHeight = window.innerHeight
+  const scale = Math.min(viewportWidth / STAGE_WIDTH, viewportHeight / STAGE_HEIGHT)
+  return { scale, width: viewportWidth / scale, height: viewportHeight / scale }
 }
 
 export function useStageScale() {
-  const [scale, setScale] = useState(computeScale)
+  const [size, setSize] = useState(computeStageSize)
 
   useEffect(() => {
-    const handleResize = () => setScale(computeScale())
+    const handleResize = () => setSize(computeStageSize())
     window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
+    window.visualViewport?.addEventListener('resize', handleResize)
+    return () => {
+      window.removeEventListener('resize', handleResize)
+      window.visualViewport?.removeEventListener('resize', handleResize)
+    }
   }, [])
 
-  return scale
+  return size
 }
