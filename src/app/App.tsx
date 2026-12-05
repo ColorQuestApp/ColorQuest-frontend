@@ -1,7 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
+import { LevelCompletePage } from '@/pages/Bravo'
 import { GataMashaPage } from '@/pages/GataMashaPage'
 import { HomePage } from '@/pages/HomePage'
-import { LevelCompletePage } from '@/pages/Bravo'
+import { LevelMapPage } from '@/pages/LevelMapPage'
 import { PlayPage } from '@/pages/PlayPage'
 import { StorySelectionPage } from '@/pages/StorySelectionPage'
 
@@ -10,6 +11,8 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/levels" element={<LevelMapPage />} />
+        <Route path="/levels/:storyName" element={<LevelMapPage />} />
         <Route path="/gata-masha" element={<GataMashaPage />} />
         <Route path="/bravo/:storyName/:level/:jarCount" element={<LevelCompletePage />} />
         <Route path="/play/:storyName/:level" element={<PlayPage />} />
