@@ -2,6 +2,7 @@
 import { useNavigate } from 'react-router'
 import { StoryCard } from '@/features/story-selection/components/StoryCard'
 import { SoundButton } from '@/components/SoundButton'
+import { Stage } from '@/components/Stage'
 import cloudImage from '@/assets/images/cloud.png'
 
 export function StorySelectionPage() {
@@ -12,8 +13,8 @@ export function StorySelectionPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#F2EFDF]">
-      <div className="relative mx-auto flex min-h-screen max-w-[1440px] flex-col items-center px-6 py-10">
+    <Stage backgroundClassName="bg-[#F2EFDF]">
+      <main className="relative flex h-full w-full flex-col items-center px-6 py-6">
         {/* Norul din stanga */}
         <img
           src={cloudImage}
@@ -36,7 +37,7 @@ export function StorySelectionPage() {
         </div>
 
         {/* Titlul paginii */}
-        <h1 className="relative z-10 mt-8 rounded-full border-[10px] border-navy bg-[#FFD13F] px-12 py-5 text-center text-[52px] font-bold text-navy">
+        <h1 className="relative z-10 mt-4 rounded-full border-[10px] border-navy bg-[#FFD13F] px-12 py-5 text-center text-[52px] font-bold text-navy">
           Alege povestea
         </h1>
 
@@ -44,7 +45,7 @@ export function StorySelectionPage() {
         <div className="relative z-10 mt-12 flex justify-center">
           <StoryCard onPlay={handlePlay} />
         </div>
-      </div>
-    </main>
+      </main>
+    </Stage>
   )
 }

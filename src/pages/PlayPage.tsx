@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
+import { BackButton } from '@/components/BackButton'
 import { CheckButton } from '@/components/CheckButton'
 import { LevelTitle } from '@/components/LevelTitle'
 import { SoundButton } from '@/components/SoundButton'
@@ -14,15 +15,14 @@ import {
   ALWAYS_HINT_LEVELS,
   CELL_GAP,
   CELL_SIZE,
-  GRID_LEFT,
-  GRID_TOP,
   TILE_GAP,
   TILE_SIZE,
-  TILES_LEFT,
   TILES_TOP,
   WRONG_FLASH_MS,
   getCellPosition,
+  getGridOrigin,
   getTilePosition,
+  getTilesLeft,
 } from '@/features/play/constants/playLayout'
 import { useColorDrag } from '@/features/play/hooks/useColorDrag'
 import { useLevelData } from '@/hooks/useLevelData'
@@ -113,18 +113,24 @@ function PlayBoard({ storyName, level }: PlayBoardProps) {
   return (
     <Stage>
       <div ref={stageRef} className="absolute inset-0 font-display select-none">
-        <LevelTitle level={level} className="absolute top-[45px] left-[63px] h-[83px] w-[370px]" />
+        <BackButton
+          onClick={() => navigate(`/levels/${storyName}`)}
+          label="Înapoi la harta nivelurilor"
+          className="absolute top-[44px] left-[32px]"
+        />
+
+        <LevelTitle level={level} className="absolute top-[39px] left-[146px] h-[83px] w-[370px]" />
 
         <ProgressDots
           totalLevels={TOTAL_LEVELS}
           currentLevel={level}
           isCompleted={(dotLevel) => dotLevel < level || getStars(storyName, dotLevel) > 0}
-          className="absolute top-[56px] left-[567px] h-[54px]"
+          className="absolute top-[53px] left-[516px] h-[54px] w-[652px] justify-center"
         />
 
-        <SoundButton size="md" className="absolute top-[24px] left-[1141px]" />
+        <SoundButton size="md" className="absolute top-[40px] left-[1168px]" />
 
-        <div className="absolute flex" style={{ left: TILES_LEFT, top: TILES_TOP, gap: TILE_GAP }}>
+        <div className="absolute flex" style={{ left: getTilesLeft(levelData.colors.length), top: TILES_TOP, gap: TILE_GAP }}>
           {levelData.colors.map((color) => (
             <ColorTile
               key={color.id}
@@ -137,7 +143,7 @@ function PlayBoard({ storyName, level }: PlayBoardProps) {
           ))}
         </div>
 
-        <div className="absolute grid grid-cols-3" style={{ left: GRID_LEFT, top: GRID_TOP, gap: CELL_GAP }}>
+        <div className="absolute grid grid-cols-3" style={{ ...getGridOrigin(levelData.cellCount), gap: CELL_GAP }}>
           {cells.map((cell) =>
             cell.isOut ? (
               <div key={cell.id} className="h-[150px] w-[150px]" />
@@ -157,21 +163,21 @@ function PlayBoard({ storyName, level }: PlayBoardProps) {
         {isHintVisible && (
           <HintArrow
             from={{
-              x: getTilePosition(hintColorIndex).left + TILE_SIZE / 2,
-              y: getTilePosition(hintColorIndex).top + TILE_SIZE + 14,
+              x: getTilePosition(hintColorIndex, levelData.colors.length).left + TILE_SIZE / 2,
+              y: getTilePosition(hintColorIndex, levelData.colors.length).top + TILE_SIZE + 14,
             }}
             to={{
-              x: getCellPosition(hintCellIndex).left + CELL_SIZE / 2,
-              y: getCellPosition(hintCellIndex).top - 12,
+              x: getCellPosition(hintCellIndex, levelData.cellCount).left + CELL_SIZE / 2,
+              y: getCellPosition(hintCellIndex, levelData.cellCount).top - 12,
             }}
           />
         )}
 
-        <RewardCard jarCount={potentialStars} className="absolute top-[122px] left-[816px]" />
+        <RewardCard jarCount={potentialStars} className="absolute top-[160px] left-[824px]" />
 
         <CheckButton
           onClick={handleCheck}
-          className="absolute top-[538px] left-[920px] h-[196px] w-[196px]"
+          className="absolute top-[572px] left-[938px] h-[196px] w-[196px]"
         />
 
         {drag && draggedColor && (

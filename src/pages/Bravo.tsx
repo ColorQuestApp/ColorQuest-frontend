@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from 'react-router'
 import { JarShelf } from '@/components/JarShelf'
+import { Stage } from '@/components/Stage'
 import { TOTAL_LEVELS } from '@/constants/levels'
 import { Confetti } from '@/features/level-complete/components/Confetti'
 import { SunburstBackground } from '@/features/level-complete/components/SunburstBackground'
@@ -12,9 +13,8 @@ export function LevelCompletePage() {
   const nextPath = level >= TOTAL_LEVELS ? '/gata-masha' : `/play/${params.storyName}/${level + 1}`
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F5F5F5] font-display">
-      <div className="@container relative aspect-[1280/800] w-full max-w-[177.78vh] overflow-hidden">
-        <SunburstBackground />
+    <Stage backgroundClassName="bg-[#F5F5F5]" backdrop={<SunburstBackground />}>
+      <main className="@container relative h-full w-full font-display">
         <Confetti />
 
         <div className="absolute left-1/2 top-[5%] -translate-x-1/2 rounded-full border-[0.6cqw] border-[#1F3A5F] bg-[#FFD43B] px-[7cqw] py-[1cqw] shadow-[0_0.4cqw_0_#1F3A5F]">
@@ -40,7 +40,7 @@ export function LevelCompletePage() {
           Nivelul următor
           <span aria-hidden="true">→</span>
         </button>
-      </div>
-    </main>
+      </main>
+    </Stage>
   )
 }
