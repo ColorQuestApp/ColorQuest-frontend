@@ -10,7 +10,7 @@ export function LevelCompletePage() {
   const params = useParams()
   const jarCount = Math.min(Math.max(Number(params.jarCount) || 1, 1), 6)
   const level = Math.min(Math.max(Math.trunc(Number(params.level)) || 1, 1), TOTAL_LEVELS)
-  const nextPath = level >= TOTAL_LEVELS ? '/gata-masha' : `/play/${params.storyName}/${level + 1}`
+  const nextPath = level >= TOTAL_LEVELS ? `/gata/${params.storyName}` : `/play/${params.storyName}/${level + 1}`
 
   return (
     <Stage backgroundClassName="bg-[#F5F5F5]" backdrop={<SunburstBackground />}>
