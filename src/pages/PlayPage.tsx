@@ -151,7 +151,7 @@ function PlayBoard({ storyName, level }: PlayBoardProps) {
               <GridCell
                 key={cell.id}
                 id={cell.id}
-                number={cell.number}
+                label={cell.label}
                 paintHex={colorById.get(paint[cell.id])?.hex}
                 isTarget={drag ? drag.overCellId === cell.id : isHintVisible && cell.id === hintCell?.id}
                 isWrong={wrongCellIds.includes(cell.id)}
