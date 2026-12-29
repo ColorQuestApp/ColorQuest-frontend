@@ -173,7 +173,7 @@ function PlayBoard({ storyName, level }: PlayBoardProps) {
           />
         )}
 
-        <RewardCard jarCount={potentialStars} className="absolute top-[160px] left-[824px]" />
+        <RewardCard storyName={storyName} jarCount={potentialStars} className="absolute top-[160px] left-[824px]" />
 
         <CheckButton
           onClick={handleCheck}

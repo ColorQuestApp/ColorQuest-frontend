@@ -35,11 +35,12 @@ export function HomePage() {
     return (
         <Stage
             backgroundClassName="bg-[#F2EFE2]"
-            align="bottom"
             backdrop={
                 <div className="pointer-events-none absolute inset-0 select-none">
-                    <img src={hillsBackImage} alt="" draggable={false} className="absolute bottom-0 left-0 h-[294px] w-full" />
-                    <img src={hillsFrontImage} alt="" draggable={false} className="absolute bottom-0 left-0 h-[175px] w-full" />
+                    <div className="absolute inset-x-0 bottom-(--stage-bottom-gap) h-[294px]">
+                        <img src={hillsBackImage} alt="" draggable={false} className="absolute bottom-0 left-0 h-[294px] w-full" />
+                        <img src={hillsFrontImage} alt="" draggable={false} className="absolute bottom-0 left-0 h-[175px] w-full" />
+                    </div>
                 </div>
             }
         >
