@@ -10,4 +10,12 @@ export const STORIES: Record<string, StoryInfo> = {
     id: DEMO_STORY_ID,
     title: 'Masha și ursul',
   },
+  bluey: {
+    id: 'bluey',
+    title: 'Bluey',
+  },
+  grizzy: {
+    id: 'grizzy',
+    title: 'Grizzy și lemingii',
+  },
 }
