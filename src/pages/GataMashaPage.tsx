@@ -6,6 +6,8 @@ import { Confetti } from '@/components/Confetti'
 import { SoundButton } from '@/components/SoundButton'
 import { Stage } from '@/components/Stage'
 import { SunBurst } from '@/components/SunBurst'
+import { getGataSound } from '@/constants/sounds'
+import { DEMO_STORY_ID } from '@/constants/stories'
 
 const PYRAMID_ROWS = [1, 2, 3]
 
@@ -18,7 +20,7 @@ export function GataMashaPage() {
         Gata!
       </h1>
 
-      <SoundButton className="absolute top-[76px] left-[1096px]" />
+      <SoundButton src={getGataSound(DEMO_STORY_ID)} className="absolute top-[76px] left-[1096px]" />
 
       <img
         src={mashaImage}

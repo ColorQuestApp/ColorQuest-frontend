@@ -12,6 +12,7 @@ import bearImage from '@/assets/images/bear.png'
 import sunImage from '@/assets/images/sun.png'
 import { SoundButton } from '@/components/SoundButton'
 import { Stage } from '@/components/Stage'
+import { START_SOUND } from '@/constants/sounds'
 
 // Ruta ecranului "Alege povestea" (o stabilim cu Andra)
 const STORY_SELECT_ROUTE = '/alege-povestea'
@@ -63,7 +64,7 @@ export function HomePage() {
                     START
                 </button>
 
-                <SoundButton size="md" className="absolute top-[189px] left-[1143px]" />
+                <SoundButton size="md"  src={START_SOUND} className="absolute top-[189px] left-[1143px]" />
             </div>
         </Stage>
     )

@@ -1,10 +1,10 @@
-
 import { useNavigate } from 'react-router'
 import { StoryCard } from '@/features/story-selection/components/StoryCard'
 import { SoundButton } from '@/components/SoundButton'
 import { Stage } from '@/components/Stage'
 import cloudImage from '@/assets/images/cloud.png'
 import { DEMO_STORY_ID } from '@/constants/stories'
+import { STORY_SELECTION_SOUND } from '@/constants/sounds'
 
 export function StorySelectionPage() {
   const navigate = useNavigate()
@@ -29,7 +29,7 @@ export function StorySelectionPage() {
 
         {/* Buton sunet */}
         <div className="absolute right-8 top-6 z-20">
-          <SoundButton size="md" />
+          <SoundButton size="md" src={STORY_SELECTION_SOUND} />
         </div>
 
         {/* Titlu */}

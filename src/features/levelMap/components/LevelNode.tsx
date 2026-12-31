@@ -1,9 +1,11 @@
-import { JarRewardPill } from '@/features/levelMap/components/StoryIllustrations'
+import { RewardPill } from '@/features/levelMap/components/StoryIllustrations'
 import type { LevelNodeConfig } from '@/features/levelMap/constants/levelPath'
+import { formatCollectibleLabel, type CollectibleConfig } from '@/features/levelMap/constants/storyThemes'
 
 interface LevelNodeProps {
   node: LevelNodeConfig
-  jars: number
+  rewards: number
+  collectible: CollectibleConfig
   isUnlocked: boolean
   isCurrent: boolean
   onSelect: (level: number) => void
@@ -11,14 +13,15 @@ interface LevelNodeProps {
 
 export function LevelNode({
   node,
-  jars,
+  rewards,
+  collectible,
   isUnlocked,
   isCurrent,
   onSelect,
 }: LevelNodeProps) {
-  const isCompleted = jars > 0
+  const isCompleted = rewards > 0
   const borderColor = isCompleted ? '#E89D24' : '#1F3A5F'
-  const jarLabel = jars === 1 ? '1 borcan cu miere' : `${jars} borcane cu miere`
+  const rewardLabel = formatCollectibleLabel(rewards, collectible)
 
   return (
     <div
@@ -36,7 +39,7 @@ export function LevelNode({
         onClick={() => onSelect(node.level)}
         aria-label={
           isUnlocked
-            ? `Nivelul ${node.level}${isCompleted ? `, ${jarLabel}` : ', deblocat'}`
+            ? `Nivelul ${node.level}${isCompleted ? `, ${rewardLabel}` : ', deblocat'}`
             : `Nivelul ${node.level}, blocat`
         }
         style={{
@@ -57,7 +60,7 @@ export function LevelNode({
           className="pointer-events-none absolute left-1/2 -translate-x-1/2"
           style={{ top: node.size + node.pillOffsetY }}
         >
-          <JarRewardPill jars={jars} />
+          <RewardPill count={rewards} collectible={collectible} />
         </div>
       )}
     </div>

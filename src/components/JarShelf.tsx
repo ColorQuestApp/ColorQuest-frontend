@@ -1,6 +1,5 @@
 import honeyJarImage from '@/assets/images/honey-jar.png'
 
-// pe ce locuri stau borcanele
 const TOP_ROW_SLOTS: Record<number, boolean[]> = {
   1: [false, true, false],
   2: [true, false, true],
@@ -17,9 +16,16 @@ interface JarShelfProps {
   className?: string
   gapClassName?: string
   showLegs?: boolean
+  itemSrc?: string
 }
 
-export function JarShelf({ jarCount, className, gapClassName = 'gap-[7em]', showLegs = true }: JarShelfProps) {
+export function JarShelf({
+  jarCount,
+  className,
+  gapClassName = 'gap-[7em]',
+  showLegs = true,
+  itemSrc = honeyJarImage,
+}: JarShelfProps) {
   const count = Math.min(Math.max(jarCount, 0), 6)
 
   return (
@@ -29,7 +35,7 @@ export function JarShelf({ jarCount, className, gapClassName = 'gap-[7em]', show
           <div key={rowIndex} className={`flex ${gapClassName}`}>
             {slots.map((hasJar, index) => (
               <div key={index} className="w-[7em]">
-                {hasJar && <img src={honeyJarImage} alt="" className="block w-full" />}
+                {hasJar && <img src={itemSrc} alt="" className="block w-full" />}
               </div>
             ))}
           </div>
