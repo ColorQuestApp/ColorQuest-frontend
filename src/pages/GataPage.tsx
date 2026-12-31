@@ -5,6 +5,7 @@ import { Stage } from '@/components/Stage'
 import { SunBurst } from '@/components/SunBurst'
 import { DEMO_STORY_ID } from '@/constants/stories'
 import { GATA_STORIES } from '@/features/gata/constants/gataStories'
+import { getGataSound } from '@/constants/sounds'
 
 const PYRAMID_ROWS = [1, 2, 3]
 
@@ -20,7 +21,7 @@ export function GataPage() {
         Gata!
       </h1>
 
-      <SoundButton className="absolute top-[76px] left-[1096px]" />
+      <SoundButton src={getGataSound(storyName)} className="absolute top-[76px] left-[1096px]" />
 
       {/* Personajele stau pe bancuta aia */}
       <img

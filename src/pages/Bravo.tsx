@@ -2,9 +2,10 @@ import { useNavigate, useParams } from 'react-router'
 import { JarShelf } from '@/components/JarShelf'
 import { SoundButton } from '@/components/SoundButton'
 import { Stage } from '@/components/Stage'
-import { TOTAL_LEVELS } from '@/constants/levels'
-import { Confetti } from '@/features/level-complete/components/Confetti'
 import { getBravoStory } from '@/constants/bravoStories'
+import { TOTAL_LEVELS } from '@/constants/levels'
+import { getBravoSound } from '@/constants/sounds'
+import { Confetti } from '@/features/level-complete/components/Confetti'
 import { SunburstBackground } from '@/features/level-complete/components/SunburstBackground'
 
 export function LevelCompletePage() {
@@ -24,7 +25,11 @@ export function LevelCompletePage() {
           <h1 className="text-[6.5cqw] font-bold leading-none text-[#1F3A5F]">Bravo!</h1>
         </div>
 
-        <SoundButton size="md" className="absolute top-[6%] right-[6%]" />
+        <SoundButton
+          size="md"
+          src={getBravoSound(params.storyName, jarCount)}
+          className="absolute top-[6%] right-[6%]"
+        />
 
         <div className="absolute bottom-[28%] left-[12%] right-[12%]">
           <img src={story.left.src} alt="" style={{ width: story.left.width }} className="absolute bottom-[80%] left-[2%]" />

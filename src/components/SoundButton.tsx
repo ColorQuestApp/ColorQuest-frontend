@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react'
+import { playSound, stopSound } from '@/utils/playSound'
+
 const SIZE_CLASSES = {
   md: { button: 'h-[80px] w-[80px] border-[7px]', icon: 'h-[36px] w-[36px]' },
   lg: { button: 'h-[120px] w-[120px] border-[14px]', icon: 'h-[52px] w-[52px]' },
@@ -6,16 +9,28 @@ const SIZE_CLASSES = {
 interface SoundButtonProps {
   className?: string
   size?: keyof typeof SIZE_CLASSES
+  // fisierul audio redat la apasare
+  src?: string
 }
 
-// de pus sunet real(doar buton vizual acum)
-export function SoundButton({ className, size = 'lg' }: SoundButtonProps) {
+export function SoundButton({ className, size = 'lg', src }: SoundButtonProps) {
   const sizeClasses = SIZE_CLASSES[size]
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  // Cand copilul pleaca de pe ecran, sunetul acestui buton se opreste
+  useEffect(() => {
+    return () => stopSound(audioRef.current)
+  }, [])
+
+  function play() {
+    if (src) audioRef.current = playSound(src)
+  }
 
   return (
     <button
       type="button"
-      aria-label="Sunet"
+      aria-label="Ascultă"
+      onClick={play}
       className={`flex cursor-pointer items-center justify-center rounded-full border-navy bg-white ${sizeClasses.button} ${className ?? ''}`}
     >
       <svg viewBox="0 0 48 48" className={sizeClasses.icon} aria-hidden="true">
