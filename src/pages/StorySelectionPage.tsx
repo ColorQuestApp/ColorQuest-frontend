@@ -1,49 +1,61 @@
-
 import { useNavigate } from 'react-router'
 import { StoryCard } from '@/features/story-selection/components/StoryCard'
 import { SoundButton } from '@/components/SoundButton'
 import { Stage } from '@/components/Stage'
 import cloudImage from '@/assets/images/cloud.png'
+import { DEMO_STORY_ID } from '@/constants/stories'
+import { STORY_SELECTION_SOUND } from '@/constants/sounds'
 
 export function StorySelectionPage() {
   const navigate = useNavigate()
 
-  const handlePlay = () => {
-    navigate('/levels/masha-and-the-bear')
-  }
-
   return (
     <Stage backgroundClassName="bg-[#F2EFDF]">
       <main className="relative flex h-full w-full flex-col items-center px-6 py-6">
-        {/* Norul din stanga */}
+        {/* Nori decorativi */}
         <img
           src={cloudImage}
           alt=""
           aria-hidden="true"
-          className="absolute left-0 top-[65px] z-0 h-[120px] w-[301px] object-fill"
+          className="absolute left-[5%] top-[8%] w-[301px]"
         />
 
-        {/* Norul din dreapta */}
         <img
           src={cloudImage}
           alt=""
           aria-hidden="true"
-          className="absolute right-[190px] top-[65px] z-0 h-[60px] w-[150px] object-fill"
+          className="absolute right-[8%] top-[12%] w-[150px]"
         />
 
-        {/* Butonul de sunet */}
-        <div className="absolute right-8 top-8 z-20">
-          <SoundButton size="md" />
+        {/* Buton sunet */}
+        <div className="absolute right-8 top-6 z-20">
+          <SoundButton size="md" src={STORY_SELECTION_SOUND} />
         </div>
 
-        {/* Titlul paginii */}
-        <h1 className="relative z-10 mt-4 rounded-full border-[10px] border-navy bg-[#FFD13F] px-12 py-5 text-center text-[52px] font-bold text-navy">
+        {/* Titlu */}
+        <h1 className="z-10 mb-8 text-[42px] font-bold text-navy">
           Alege povestea
         </h1>
 
-        {/* Cardul povestii */}
-        <div className="relative z-10 mt-12 flex justify-center">
-          <StoryCard onPlay={handlePlay} />
+        {/* Cardurile poveștilor */}
+        <div className="relative z-10 flex w-full flex-wrap items-center justify-center gap-8">
+          <StoryCard
+            title="Masha și ursul"
+            type="masha"
+            onPlay={() => navigate(`/levels/${DEMO_STORY_ID}`)}
+          />
+
+          <StoryCard
+            title="Bluey"
+            type="bluey"
+            onPlay={() => navigate('/levels/bluey')}
+          />
+
+          <StoryCard
+            title="Grizzy și Lemingii"
+            type="grizzy"
+            onPlay={() => navigate('/levels/grizzy')}
+          />
         </div>
       </main>
     </Stage>

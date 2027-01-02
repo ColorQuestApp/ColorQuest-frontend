@@ -1,44 +1,78 @@
 import badgeLevel8Png from '@/assets/level-map/badge-level-8.png'
-import bearSvg from '@/assets/level-map/bear.svg'
 import flowerPinkPng from '@/assets/level-map/flower-pink.png'
 import flowerWhitePng from '@/assets/level-map/flower-white.png'
 import flowerYellowPng from '@/assets/level-map/flower-yellow.png'
 import goalEllipseSvg from '@/assets/level-map/goal-ellipse.svg'
-import honeyJarPng from '@/assets/level-map/honey-jar.png'
-import mashaSvg from '@/assets/level-map/masha.svg'
 import roadBorderSvg from '@/assets/level-map/road-border.svg'
 import roadDashesSvg from '@/assets/level-map/road-dashes.svg'
 import roadFillSvg from '@/assets/level-map/road-fill.svg'
 import sunSvg from '@/assets/level-map/sun.svg'
 import treePng from '@/assets/level-map/tree.png'
+import {
+  formatCollectibleLabel,
+  type CollectibleConfig,
+  type PositionedAsset,
+} from '@/features/levelMap/constants/storyThemes'
 
-interface JarRewardPillProps {
-  jars: number
+interface RewardPillProps {
+  count: number
+  collectible: CollectibleConfig
   className?: string
 }
 
-interface HoneyJarGoalProps {
+interface PositionedAssetsLayerProps {
+  assets: readonly PositionedAsset[]
+}
+
+interface FinalLevelGoalProps {
   level: number
-  jars: number
+  rewards: number
+  collectible: CollectibleConfig
   isUnlocked: boolean
   isCurrent: boolean
   onSelect: (level: number) => void
 }
 
-export function JarRewardPill({ jars, className = '' }: JarRewardPillProps) {
-  const earnedJars = Math.min(Math.max(Math.trunc(jars), 0), 3)
+function renderPositionedAsset(asset: PositionedAsset) {
+  if (asset.isVector) {
+    return (
+      <img
+        key={asset.id}
+        src={asset.src}
+        alt=""
+        width={asset.width}
+        height={asset.height}
+        className="absolute max-w-none"
+        style={{ left: asset.left, top: asset.top }}
+      />
+    )
+  }
+
+  return (
+    <img
+      key={asset.id}
+      src={asset.src}
+      alt=""
+      className="absolute object-contain"
+      style={{ left: asset.left, top: asset.top, width: asset.width, height: asset.height }}
+    />
+  )
+}
+
+export function RewardPill({ count, collectible, className = '' }: RewardPillProps) {
+  const earnedCount = Math.min(Math.max(Math.trunc(count), 0), 3)
 
   return (
     <div
-      className={`flex h-[51px] w-[139px] items-center justify-center gap-[10px] rounded-[18px] border-[3px] border-navy bg-white px-[14px] ${className}`}
+      className={`flex h-[51px] w-[139px] items-center justify-center gap-[6px] rounded-[18px] border-[3px] border-navy bg-white px-[10px] ${className}`}
     >
-      {Array.from({ length: earnedJars }, (_, index) => (
+      {Array.from({ length: earnedCount }, (_, index) => (
         <img
           key={index}
-          src={honeyJarPng}
+          src={collectible.src}
           alt=""
           aria-hidden="true"
-          className="h-[34px] w-auto select-none object-contain"
+          className={`select-none object-contain ${collectible.pillItemClassName}`}
         />
       ))}
     </div>
@@ -73,16 +107,10 @@ export function LevelMapRoad() {
   )
 }
 
-export function LevelMapBackdrop() {
+export function LevelMapBackdrop({ assets }: PositionedAssetsLayerProps) {
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-      <img
-        src={bearSvg}
-        alt=""
-        width={216}
-        height={220}
-        className="absolute left-[515px] top-[31px] max-w-none"
-      />
+      {assets.map(renderPositionedAsset)}
       <img
         src={sunSvg}
         alt=""
@@ -94,14 +122,9 @@ export function LevelMapBackdrop() {
   )
 }
 
-export function LevelMapDecorations() {
+export function LevelMapDecorations({ assets }: PositionedAssetsLayerProps) {
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-      <img
-        src={treePng}
-        alt=""
-        className="absolute left-[980px] top-[61px] h-[230px] w-[197px] object-cover"
-      />
       <img
         src={treePng}
         alt=""
@@ -122,26 +145,21 @@ export function LevelMapDecorations() {
         alt=""
         className="absolute left-[1131px] top-[595px] h-[46px] w-[46px] object-cover"
       />
-      <img
-        src={mashaSvg}
-        alt=""
-        width={159}
-        height={194}
-        className="absolute left-[616px] top-[373px] max-w-none"
-      />
+      {assets.map(renderPositionedAsset)}
     </div>
   )
 }
 
-export function HoneyJarGoal({
+export function FinalLevelGoal({
   level,
-  jars,
+  rewards,
+  collectible,
   isUnlocked,
   isCurrent,
   onSelect,
-}: HoneyJarGoalProps) {
-  const isCompleted = jars > 0
-  const jarLabel = jars === 1 ? '1 borcan cu miere' : `${jars} borcane cu miere`
+}: FinalLevelGoalProps) {
+  const isCompleted = rewards > 0
+  const rewardLabel = formatCollectibleLabel(rewards, collectible)
 
   return (
     <>
@@ -151,7 +169,7 @@ export function HoneyJarGoal({
         onClick={() => onSelect(level)}
         aria-label={
           isUnlocked
-            ? `Nivelul ${level}${isCompleted ? `, ${jarLabel}` : ', deblocat'}`
+            ? `Nivelul ${level}${isCompleted ? `, ${rewardLabel}` : ', deblocat'}`
             : `Nivelul ${level}, blocat`
         }
         className={`absolute left-[804px] top-[221px] z-10 h-[99px] w-[93px] transition-transform duration-200 ${
@@ -167,15 +185,21 @@ export function HoneyJarGoal({
           className="block max-w-none"
         />
         <img
-          src={honeyJarPng}
+          src={collectible.src}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-[13px] top-[6px] h-[78px] w-[67px] object-cover"
+          className="pointer-events-none absolute object-contain"
+          style={{
+            left: collectible.goalLeft,
+            top: collectible.goalTop,
+            width: collectible.goalWidth,
+            height: collectible.goalHeight,
+          }}
         />
 
         {isCompleted && (
           <div className="pointer-events-none absolute left-1/2 top-full mt-[4px] -translate-x-1/2">
-            <JarRewardPill jars={jars} />
+            <RewardPill count={rewards} collectible={collectible} />
           </div>
         )}
       </button>

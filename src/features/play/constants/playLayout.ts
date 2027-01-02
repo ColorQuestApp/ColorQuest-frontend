@@ -11,11 +11,17 @@ export const CELL_SIZE = 150
 export const CELL_GAP = 4
 
 export const GRID_TOP = TILES_TOP + TILE_SIZE + 110
+export const GRID_MAX_BOTTOM = 768
 
 export function getGridOrigin(cellCount: number) {
   const usedColumns = Math.min(Math.max(cellCount, 1), GRID_COLUMNS)
   const usedWidth = usedColumns * CELL_SIZE + (usedColumns - 1) * CELL_GAP
-  return { left: LEFT_COLUMN_CENTER - usedWidth / 2, top: GRID_TOP }
+  const usedRows = Math.ceil(Math.max(cellCount, 1) / GRID_COLUMNS)
+  const usedHeight = usedRows * CELL_SIZE + (usedRows - 1) * CELL_GAP
+  return {
+    left: LEFT_COLUMN_CENTER - usedWidth / 2,
+    top: Math.min(GRID_TOP, GRID_MAX_BOTTOM - usedHeight),
+  }
 }
 
 export const ALWAYS_HINT_LEVELS = 2

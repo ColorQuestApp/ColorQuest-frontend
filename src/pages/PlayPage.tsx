@@ -28,6 +28,9 @@ import { useColorDrag } from '@/features/play/hooks/useColorDrag'
 import { useLevelData } from '@/hooks/useLevelData'
 import { useLevelStars } from '@/hooks/useLevelStars'
 import { calculateStars } from '@/utils/calculateStars'
+import { getLevelSound, MISTAKE_SOUND } from '@/constants/sounds'
+import { playSound } from '@/utils/playSound'
+import { MATH_FROM_LEVEL } from '@/constants/levels'
 
 const DEFAULT_STORY = 'masha-and-the-bear'
 
@@ -96,6 +99,7 @@ function PlayBoard({ storyName, level }: PlayBoardProps) {
     if (wrongIds.length > 0) {
       setMistakes((count) => count + wrongIds.length)
       setWrongCellIds(wrongIds)
+      playSound(MISTAKE_SOUND)
       return
     }
 
@@ -128,7 +132,7 @@ function PlayBoard({ storyName, level }: PlayBoardProps) {
           className="absolute top-[53px] left-[516px] h-[54px] w-[652px] justify-center"
         />
 
-        <SoundButton size="md" className="absolute top-[40px] left-[1168px]" />
+        <SoundButton size="md" src={getLevelSound(level >= MATH_FROM_LEVEL)} className="absolute top-[40px] left-[1168px]" />
 
         <div className="absolute flex" style={{ left: getTilesLeft(levelData.colors.length), top: TILES_TOP, gap: TILE_GAP }}>
           {levelData.colors.map((color) => (
@@ -151,7 +155,7 @@ function PlayBoard({ storyName, level }: PlayBoardProps) {
               <GridCell
                 key={cell.id}
                 id={cell.id}
-                number={cell.number}
+                label={cell.label}
                 paintHex={colorById.get(paint[cell.id])?.hex}
                 isTarget={drag ? drag.overCellId === cell.id : isHintVisible && cell.id === hintCell?.id}
                 isWrong={wrongCellIds.includes(cell.id)}
@@ -173,7 +177,7 @@ function PlayBoard({ storyName, level }: PlayBoardProps) {
           />
         )}
 
-        <RewardCard jarCount={potentialStars} className="absolute top-[160px] left-[824px]" />
+        <RewardCard storyName={storyName} jarCount={potentialStars} className="absolute top-[160px] left-[824px]" />
 
         <CheckButton
           onClick={handleCheck}
